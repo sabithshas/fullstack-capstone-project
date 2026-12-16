@@ -1,0 +1,8 @@
+theia@theiaopenshift-u25191020333:/home/project/fullstack-capstone-project/giftlink-backe
+nd/util/import-mongo$ npm start
+
+> import-mongo@1.0.0 start
+> node index.js
+
+Connected successfully to server
+Inserted documents: 16
