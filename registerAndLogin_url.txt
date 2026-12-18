@@ -1,5 +1,5 @@
 RegisterPage.js:
-PASTE_REGISTERPAGE_PUBLIC_GITHUB_URL_HERE
+https://github.com/sabithshas/fullstack-capstone-project/blob/main/giftlink-frontend/src/components/RegisterPage/RegisterPage.js
 
 LoginPage.js:
 PASTE_LOGINPAGE_PUBLIC_GITHUB_URL_HERE
