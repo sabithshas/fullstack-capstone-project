@@ -1,0 +1,3 @@
+theia@theiaopenshift-u25191020333:/home/project/fullstack-capstone-project$ curl --request GET --url http://localhost:3060/api/gifts/424
+{"_id":"6b24ebe843d2dc51095bf540","id":"424","name":"Dining Table","category":"Kitchen","condition":"New","posted_by":"23789","zipcode":"94102","date_added":1684195200,"age_days":800,"age_years":2.19,"description":"This dining table has been the centerpiece of many family gatherings...","image":"/images/dining-table.jpeg"}theia@theiaopenshift-u25191020333:/home/project/fullstack-capstone-project$ 
+theia@theiaopenshift-u25191020333:/home/project/fullstack-capstone-project$ 
