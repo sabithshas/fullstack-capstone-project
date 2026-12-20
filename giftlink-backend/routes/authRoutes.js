@@ -25,11 +25,11 @@ router.post('/register', async (req, res) => {
         // Task 3: Check for existing email
         const existingEmail = await collection.findOne({ email: req.body.email });
 
-        // if (existingEmail) {
-        //     return res.status(400).json({
-        //         error: "Sorry, a user with this email already exists"
-        //     });
-        // }
+        if (existingEmail) {
+            return res.status(400).json({
+                error: "Sorry, a user with this email already exists"
+            });
+        }
 
         const salt = await bcryptjs.genSalt(10);
         const hash = await bcryptjs.hash(req.body.password, salt);
@@ -127,5 +127,61 @@ router.post('/login', async (req, res) => {
         return res.status(500).send('Internal server error');
     }
 });
+
+// {Insert it along with other imports} Task 1: Use the `body`,`validationResult` from `express-validator` for input validation
+
+router.put('/update', async (req, res) => {
+
+    const errors = validationResult(req);
+
+	if (!errors.isEmpty()) {
+        logger.error('Validation errors in update request', errors.array());
+        return res.status(400).json({ errors: errors.array() });
+    }
+
+    try {
+        const email = req.headers.email;
+
+        if (!email) {
+            logger.error('Email not found in the request headers');
+            return res.status(400).json({ error: "Email not found in the request headers" });
+		}
+
+		const db = await connectToDatabase();
+        const collection = db.collection("users");
+
+        const existingUser = await collection.findOne({ email });
+
+        if (!existingUser) {
+            logger.error('User not found');
+            return res.status(404).json({ error: "User not found" });
+        }
+
+        existingUser.firstName = req.body.name;
+        existingUser.updatedAt = new Date();
+
+        const updatedUser = await collection.findOneAndUpdate(
+            { email },
+            { $set: existingUser },
+            { returnDocument: 'after' }
+        );
+
+        const payload = {
+            user: {
+                id: updatedUser._id.toString(),
+            },
+        };
+
+        const authtoken = jwt.sign(payload, JWT_SECRET);
+        logger.info('User updated successfully');
+
+        res.json({ authtoken });
+    } catch (error) {
+        logger.error(error);
+        return res.status(500).send("Internal Server Error");
+    }
+});
+
+
 
 module.exports = router;
