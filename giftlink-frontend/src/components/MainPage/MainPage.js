@@ -76,7 +76,9 @@ function MainPage() {
                                 </p>
 
                                 {/* // Task 6: Display gift image or placeholder */}
-                                
+                                		<p className="card-text date-added">
+										{formatDate(gift.date_added)}
+									</p>
 
                                 <button onClick={() => goToDetailsPage(gift.id)} className="btn btn-primary">
                                     View Details
