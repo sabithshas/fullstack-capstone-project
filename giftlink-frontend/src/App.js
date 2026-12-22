@@ -1,6 +1,7 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import MainPage from './components/MainPage/MainPage';
+import DetailsPage from './components/DetailsPage/DetailsPage';
 import LoginPage from './components/LoginPage/LoginPage';
 import RegisterPage from './components/RegisterPage/RegisterPage';
 import SearchPage from './components/SearchPage/SearchPage';
@@ -20,6 +21,7 @@ function App() {
           <Route path="/app/register" element={<RegisterPage />} />
           <Route path="/app/search" element={<SearchPage />} />
           <Route path="/app/profile" element={<Profile/>} />
+          <Route path="/app/product/:productId" element={<DetailsPage />} />
         </Routes>
         </>
   );

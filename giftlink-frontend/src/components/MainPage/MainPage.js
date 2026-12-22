@@ -51,7 +51,7 @@ function MainPage() {
         <div className="container mt-5">
             <div className="row">
                 {gifts.map((gift) => (
-                    <div key={gift.id} className="col-md-4 mb-4">
+                    <div key={gift._id || gift.id} className="col-md-4 mb-4">
                         <div className="card product-card">
 
                             {/* // Task 4: Display gift image or placeholder */}
@@ -76,11 +76,14 @@ function MainPage() {
                                 </p>
 
                                 {/* // Task 6: Display gift image or placeholder */}
-                                		<p className="card-text date-added">
-										{formatDate(gift.date_added)}
-									</p>
+                                <p className="card-text date-added">
+                                    {formatDate(gift.date_added)}
+                                </p>
 
-                                <button onClick={() => goToDetailsPage(gift.id)} className="btn btn-primary">
+                                <button
+                                    onClick={() => goToDetailsPage(gift.id)}
+                                    className="btn btn-primary"
+                                >
                                     View Details
                                 </button>
                             </div>

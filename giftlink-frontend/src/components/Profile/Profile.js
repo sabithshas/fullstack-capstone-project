@@ -65,7 +65,7 @@ const handleSubmit = async (e) => {
 
     const payload = { ...updatedDetails };
     const response = await fetch(`${urlConfig.backendUrl}/api/auth/update`, {
-        method: "POST",
+        method: "PUT",
       
         // Task 2: Set headers
         headers: {
